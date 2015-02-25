@@ -1,1 +1,24 @@
-Welcome to the raspi-scale wiki!
+#+TITLE: BeanBot
+#+AUTHOR: Andrew Caird
+#+EMAIL: acaird@gmail.com
+#+OPTIONS: ':t H:3 ^:{} author:t toc:t email:t num:t
+
+* Introduction
+
+  The BeanBot is simple scale to keep track of my supply of coffee
+  beans, logging the usage and alerting me if I am low.
+
+  The BeanBot is based on a Raspberry Pi, a force sensitive resistor,
+  and a Python program.
+
+* BeanBot Construction
+#+INCLUDE: "construction.org"
+
+* BeanBot Software Configuration
+#+INCLUDE: "sw-configuration.org"
+
+* BeanBot Software Documentation
+#+INCLUDE: "sw-documentation.org"
+
+* BeanBot History
+#+INCLUDE: "history.org"

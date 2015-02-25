@@ -1,0 +1,12 @@
+
+The construction of the BeanBot has an electronic component and a
+physical component.
+
+* Electronic Component
+
+  Get a RPi, plug in some stuff, and Bob's yer uncle.
+
+* Physical Component
+
+  Something has to push on that FSR (push it, real good), so get a
+  platform and a pressy-thing.  Bingo.

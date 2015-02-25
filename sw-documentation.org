@@ -1,0 +1,14 @@
+
+BeanBot's software is written in [[http://python.org][Python]], which is a pretty nice
+language for things like this.
+
+I wrote most of the functions as separate files so each one can be run
+on its own to see if it's working.
+
+The files are:
+- scale.py
+- scaleAlerts.py
+- scaleConfig.py
+- scaleEmail.py
+- scalePlotly.py
+- scaleTwitter.py

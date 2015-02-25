@@ -12,3 +12,9 @@ The files are:
 - scaleEmail.py
 - scalePlotly.py
 - scaleTwitter.py
+
+#+NAME: swInstallation
+* Installation
+
+  Following these steps has a reasonable likelyhood of installing this
+  software on your Raspberry Pi.

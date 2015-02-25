@@ -91,7 +91,7 @@ physical component.
 
   #+RESULTS:
   #+CAPTION: Platform to press on the force sensitive resistor
-   file:[[assets/mcp3008-cobbler.png]]
+   file:assets/mcp3008-cobbler.png
   [[assets/mcp3008-cobbler.png]]
 
   On the same unused location on the breadboard where Channel 0 is
@@ -123,7 +123,7 @@ physical component.
   came in, a hand saw, and some glue.  The plans look like:
 
   #+CAPTION: Platform to press on the force sensitive resistor
-   file:[[assets/coffee-scale-platform.png]]
+   file:assets/coffee-scale-platform.png
   [[assets/coffee-scale-platform.png]]
 
   The force sensitive resistor is a circle that I attached to the 5/8"

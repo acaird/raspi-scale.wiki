@@ -8,3 +8,13 @@ The history of the BeanBot is:
    we ran out of beans
  - we needed an alert to know when we were low on beans
  - I had the time and interest to build a BeanBot
+
+The future of the BeanBot is:
+
+ - a web interface
+ - more [[http://en.wikipedia.org/wiki/Blinkenlights][lights]]
+ - port to another, even simpler, platform
+ - move to Docker on RaspberryPi for even more simplicity
+ - abandon it and halt all development
+ - make it tiny and package it and get funded on Kickstarter and sell
+   it and be rich

@@ -14,11 +14,11 @@
 * [[construction][BeanBot Construction]]
 #+INCLUDE: "construction.org"
 
-* BeanBot Software Configuration
+* [[sw-configuration][BeanBot Software Configuration]]
 #+INCLUDE: "sw-configuration.org"
 
-* BeanBot Software Documentation
+* [[sw-documentation][BeanBot Software Documentation]]
 #+INCLUDE: "sw-documentation.org"
 
-* BeanBot History
+* [[history][BeanBot History]]
 #+INCLUDE: "history.org"

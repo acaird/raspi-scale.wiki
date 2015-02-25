@@ -165,10 +165,10 @@ uses these sections, so be alert to the dashes.
     Once you have those two things, put them into a file that you
     don't share with people (or push to Github, or whatever).  The
     format of that file is:
-    #+BEGIN_EXAMPLE
+    #+BEGIN_SRC yaml
       username: YourPlotlyUserName
       apikey: YourPlotlyAPIkey
-    #+END_EXAMPLE
+    #+END_SRC
     you can call the file whatever you want and tell BeanBot where to
     find it with the configuration option ~plotlyCredsFile~, like:
     #+BEGIN_SRC yaml
@@ -182,7 +182,7 @@ uses these sections, so be alert to the dashes.
 
     This looks like (more documentation coming soon):
 
-    #+BEGIN_SRC
+    #+BEGIN_SRC yaml
      # Low bean alerts should be sent on the following channels; these are
      # limited to 'plotly', 'twitter', and 'email' in this version
 

@@ -109,6 +109,7 @@ physical component.
 
   #+CAPTION: Raspberry PI wiring diagram
    file:assets/rasp-pi-fsr-breadboard.png
+  [[assets/rasp-pi-fsr-breadboard.png]]
 
 
 #+NAME: physicalComponent

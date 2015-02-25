@@ -117,7 +117,7 @@ physical component.
   I built a simple platform using some scrap wood from a crate a [[http://www.oliveandcocoa.com/product/hammered-copper-wine-caddy/][gift]]
   came in, a hand saw, and some glue.  The plans look like:
 
-  [[file:assets/coffee-scale-platform.png]]
+  file:assets/coffee-scale-platform.png
 
   The force sensitive resistor is a circle that I attached to the 5/8"
   foot with some cellotape; yes, there is a better way.

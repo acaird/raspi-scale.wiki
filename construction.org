@@ -90,6 +90,8 @@ physical component.
   #+END_SRC
 
   #+RESULTS:
+  #+CAPTION: Platform to press on the force sensitive resistor
+   file:[[assets/mcp3008-cobbler.png]]
   [[assets/mcp3008-cobbler.png]]
 
   On the same unused location on the breadboard where Channel 0 is
@@ -120,6 +122,8 @@ physical component.
   I built a simple platform using some scrap wood from a crate a [[http://www.oliveandcocoa.com/product/hammered-copper-wine-caddy/][gift]]
   came in, a hand saw, and some glue.  The plans look like:
 
+  #+CAPTION: Platform to press on the force sensitive resistor
+   file:[[assets/coffee-scale-platform.png]]
   [[assets/coffee-scale-platform.png]]
 
   The force sensitive resistor is a circle that I attached to the 5/8"

@@ -2,11 +2,135 @@
 The construction of the BeanBot has an electronic component and a
 physical component.
 
+#+NAME: electronicComponent
 * Electronic Component
 
-  Get a RPi, plug in some stuff, and Bob's yer uncle.
+  The electronics of the BeanBot are based on the [[http://www.raspberrypi.org/][Raspberry Pi]], an
+  analog-to-digital converter chip, and a resistor that changes its
+  resistance based on how much pressure is on it.  The basic design
+  is:
+    1. The beans sit on a platform; this is the [[physicalComponent][physical component]]
+       described below
+    2. The platform presses on the resistor
+    3. The resistor changes its resistance based on how much weight is
+       on the platform
+    4. The analog-to-digital converter (ADC) takes the analog
+       measurement from the resistor and converts it to a digital
+       signal ranging from 0 to 1023
+    5. The digital signal from the ADC is sent to the Raspberry Pi
+    6. There is a computer program on the Raspberry Pi that reads the
+       digital signal; this is the [[softwareComponent][software component]] described below
+    7. The program that reads the signal makes some decisions based on
+       what value it gets; examples of those decisions are: send the
+       data to the plotting website to update the graph; send an alert
+       via email reminding you to buy more beans
+
+  In January 2015 I described this on [[http://acaird.github.io/computers/2015/01/07/raspberry-pi-fsr/][my blog]], but am doing it again
+  here; this is likely to be the more definitive and complete
+  documentation.
+** Ingredients
+
+  - a [[http://www.adafruit.com/category/105][Raspberry Pi]]
+
+  - a [[https://www.adafruit.com/products/2029][Pi Cobbler]] that will let you attach the Pi to a breadboard with
+    a [[http://www.adafruit.com/products/1988][ribbon cable]]
+
+  - a [[http://www.adafruit.com/products/239][breadboard]] so you can plug everything in
+
+  - a [[http://www.adafruit.com/products/166][force sensitive resistor]]
+
+  - a MCP3008 [[http://www.adafruit.com/products/856][analog to digital converter]] to convert the analog signals from
+    the FSR to digital signals that the Raspberry Pi can read
+
+    You can get a different ADC, but then these instructions will need
+    some interpretation.
+
+  - some [[http://www.adafruit.com/products/758][wires]] to make connections on the breadboard
+
+  - a [[http://www.radioshack.com/10k-ohm-1-4-watt-carbon-film-resistor-5-pack/2711335.html][10k Ohm]] resistor
+
+
+  I've linked these to AdaFruit and RadioShack, but that's just
+  because that's what Google told me first, and that's where I've
+  ordered most of my components; I have no affiliation with either of
+  them.
+
+** Wiring
+
+  Most of the wiring information I got was from AdaFruit's
+  instructions at [[https://learn.adafruit.com/reading-a-analog-in-and-controlling-audio-volume-with-the-raspberry-pi/connecting-the-cobbler-to-a-mcp3008][Reading a Analog Input...]], which I'll gratefully
+  paraphrase here.
+
+  First, attach the Pi Cobbler and th MCP3008 to the breadboard along
+  the center (see the diagram below).
+
+  Next, wire the Pi Cobbler to the MCP3008 following these
+  instructions:
+
+  #+BEGIN_SRC ditaa :file assets/mcp3008-cobbler.png
+         	       	 +-----------+
+   unused loc            |     	     |
+   on breadbd---Ch 0 ----+ 1      16 +----Vdd----3.3V
+                 	 |  	     |
+         	Ch 1 ----+ 2   M  15 +----Vref---3.3V
+	         	 |     C     |
+        	Ch 2 ----+ 3   P  14 +----AGND---ground
+	        	 |     3     |
+         	Ch 3 ----+ 4   0  13 +----CLK----Cobbler #18
+        	    	 |     0     |
+        	Ch 4 ----+ 5   8  12 +----Dout---Cobbler #23
+         	    	 |     	     |
+        	Ch 5 ----+ 6	  11 +----Din----Cobbler #24
+        	    	 |  	     |
+        	Ch 6 ----+ 7	  10 +----CS-----Cobbler #25
+        	    	 |  	     |
+        	Ch 7 ----+ 8   	   9 +----DGND---ground
+        	    	 |           |
+        	       	 +-----------+
+  #+END_SRC
+
+  #+RESULTS:
+  [[file:assets/mcp3008-cobbler.png]]
+
+  On the same unused location on the breadboard where Channel 0 is
+  connected, connect one of the leads from the FSR and connect that
+  same row on the breadboard to ground using the 10kOhm resistor.  If
+  you leave this "pull-down resistor" out, the readings from the FSR
+  will just flap all around and be useless (at least, so says a friend
+  of mine who did that; you wouldn't know him).  Attach the other lead
+  of the FSR to the power rail (a resistor without a current isn't
+  much good).
+
+  Finally, attach the ~3v3~ from the Pi Cobbler to the power rail of
+  the breadboard to deliver power to everything.
+
+  The end result should look something like this:
+
+   [[file:assets/rasp-pi-fsr-breadboard.png]]
+
+
+#+NAME: physicalComponent
+
 
 * Physical Component
 
-  Something has to push on that FSR (push it, real good), so get a
-  platform and a pressy-thing.  Bingo.
+  I built a simple platform using some scrap wood from a crate a [[http://www.oliveandcocoa.com/product/hammered-copper-wine-caddy/][gift]]
+  came in, a hand saw, and some glue.  The plans look like:
+
+  [[file:assets/coffee-scale-platform.png]]
+
+  The force sensitive resistor is a circle that I attached to the 5/8"
+  foot with some cellotape; yes, there is a better way.
+
+#+NAME: softwareComponent
+* Software Component
+
+  The software component is described in detail later on, but the
+  summary is that it is a Python program that reads the value of the
+  ADC using the [[https://pypi.python.org/pypi/RPi.GPIO][RPi GPIO]] library, uses [[https://github.com/acaird/raspi-scale/blob/master/scaleConfig.yaml][configured]] values to decide
+  whether to graph the data, send an update via Twitter or email, or
+  send a low bean alert via Twitter or email.
+
+  All of the software is available on Github at
+  [[https://github.com/acaird/raspi-scale]] and the installation
+  instructions are in the [[swInstallation][Software Documentation section]].

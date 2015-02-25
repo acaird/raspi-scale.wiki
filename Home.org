@@ -11,7 +11,7 @@
   The BeanBot is based on a Raspberry Pi, a force sensitive resistor,
   and a Python program.
 
-* [[construction][BeanBot Construction]
+* [[construction][BeanBot Construction]]
 #+INCLUDE: "construction.org"
 
 * BeanBot Software Configuration

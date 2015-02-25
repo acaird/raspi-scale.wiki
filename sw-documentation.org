@@ -18,3 +18,87 @@ The files are:
 
   Following these steps has a reasonable likelyhood of installing this
   software on your Raspberry Pi.
+
+** Software needed on your Pi
+
+   - Git :: You need [[http://git-scm.org][Git]] so you can clone down the software, to
+            install Git on your Pi type:
+	    #+BEGIN_SRC sh
+              apt-get install git
+	    #+END_SRC
+   - Python 2.7 :: Or 2.something where something is a nice number.
+                   To install Python on your Raspberry Pi type:
+		   #+BEGIN_SRC sh
+		     apt-get install python-2.7
+		   #+END_SRC
+   - pip :: ~pip~ is a tool to install Python packages, which we need
+            to do.  It's possible ~pip~ came with your Python
+            distribution, but if not, you can install it by typing:
+	    #+BEGIN_SRC sh
+	    apt-get install python-pip
+	    #+END_SRC
+   - RPi.GPIO :: RPi.GPIO is the Python package that lets programs
+                 communicate with the Raspberry Pi's GPIO subsystem.
+                 Install this by typing:
+		 #+BEGIN_SRC sh
+		 pip install RPi.GPIO
+		 #+END_SRC
+   - Plotly Python libraries :: BeanBot uses [[http://plot.ly][Plot.ly]] to make its
+        plots, so you need the Plot.ly Python libraries.  Install
+        these by typing:
+	#+BEGIN_SRC sh
+	pip install plotly
+	#+END_SRC
+   - Python/Twitter libraries :: In order to tweet the state of your
+        beans and alert you via Twitter when you are low, you need
+        Python to talk to Twitter.  BeanBot's ~scale.py~ and
+        ~scaleTwitter.py~ expect the ~python-twitter~ package, so
+        install it by typing:
+	#+BEGIN_SRC sh
+	pip install python-twitter
+	#+END_SRC
+
+** Installing the BeanBot software
+
+   #+BEGIN_SRC sh
+   git clone https://github.com/acaird/raspi-scale.git
+   #+END_SRC
+
+   Or pick a release from
+   [[https://github.com/acaird/raspi-scale/releases]] and download a [[http://en.wikipedia.org/wiki/Gzip][.tgz]]
+   file.
+
+** Configuring BeanBot
+
+   There is some art to this, but you'll edit the ~scaleConfig.yaml~
+   file and create some ~.sec~ files.
+
+** Starting the BeanBot software
+
+   #+BEGIN_SRC sh
+   sudo python ./scale.py &
+   #+END_SRC
+
+
+
+* The BeanBot software
+** scale.py
+   The main program
+
+** scaleAlerts.py
+   The function to decide on sending alerts.  It also updates the
+   ~scaleState.db~ file to keep track of the alert state between
+   software restarts.
+
+** scaleConfig.py
+   The function to read the configuration file.  It also contains the
+   hard-coded defaults for all of the available settings.
+
+** scaleEmail.py
+   The function to send email for updates and alerts.
+
+** scalePlotly.py
+   The function to talk to Plot.ly and update the chart.
+
+** scaleTwitter.py
+   The function to talk to Twitter for updates and alerts.

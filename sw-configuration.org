@@ -1,53 +1,207 @@
 
-BeanBot's configuation is done by editing a text file written in YAML
-(YAML Ain't a Markup Language).
+BeanBot's configuation is done by editing a text file written in [[http://yaml.org/][YAML]]
+(YAML Ain't a Markup Language); the [[https://github.com/acaird/raspi-scale/blob/master/scaleConfig.yaml][configuration file]] that is
+included has a lot of comments that try to describe what each option
+does, and I'll use that as the example to go into more depth about the
+configuration.
 
-* The BeanBot YAML File Described
+#+BEGIN_QUOTATION
+*A brief aside about YAML*
 
-  Some settings you probably shouldn't change, some you should.  It
-  looks sort of like:
+YAML is a text file format that makes a series of keys and values.
+The value can be a number, a line of text, multiple lines of text, or
+another key; keys can be nested arbitrarily deep.  The nesting of keys
+is represented as indented lines in the text file, so spaces are
+significant when keys are nexted.  BeanBot's configuration uses nested
+keys.
 
-  #+BEGIN_SRC yaml
-   # The settings for the RaspberryPi and its circuitry
+YAML files can also contain multiple sections, each section is
+separated from the previous with a series of three dashes (~---~) and
+the section is named with the ~name:~ key.  BeanBot's configuration
+uses these sections, so be alert to the dashes.
+#+END_QUOTATION
 
-   name: raspberryPiConfig
+* The BeanBot Configuration File Described
 
-   # This defines the analog-to-digital converter connections to the
-   # PiCobbler; the circuitry is documented at:
-   # http://acaird.github.io/computers/2015/01/07/raspberry-pi-fsr/
+  The BeanBot configuration file is called, by default,
+  ~scaleConfig.yaml~, but using the ~--config~ option to ~scale.py~
+  you can specify the name of the configuration file you want to use.
 
-   ADCtoCobbler:
-       SPICLK : 18
-       SPIMISO: 23
-       SPIMOSI: 24
-       SPICS  : 25
+  The configuration file has three [[http://yaml.org/spec/1.0/#id2561718][sections]]: configuration for the
+  Raspberry Pi (~raspberryPiConfig~) that contains everything that
+  BeanBot needs to run and make plots at Plot.ly; configuration for
+  sending email (~emailConfiguration~) via either the local system or
+  GMail; and configuration for sending tweets
+  (~twitterConfiguration~).
+
+  There are a set of defaults encoded in the ~scaleConfig.py~ but all
+  of them are overridden by the configuration file.
+
+** The raspberryPiConfig section
+
+   The ~raspberryPiConfig~ section of the file has four main purposes:
+    1. describe the physical wiring to the Python program
+    2. set limits (for jitter in the resistor, the maximum change to
+       accept, and when to send a low-bean alert, how frequently to
+       read the scale, is debugging on or off)
+    3. find the credentials file so plots can be made at Plot.ly
+    4. configure updates and alerts (what channel, email and/or
+       Twitter and/or ..., how frequent are updates)
+
+*** Physical wiring
+
+    The values describing the physical wiring are:
+    #+BEGIN_SRC
+     # This defines the analog-to-digital converter connections to the
+     # PiCobbler; the circuitry is documented at:
+     # http://acaird.github.io/computers/2015/01/07/raspberry-pi-fsr/
+
+     ADCtoCobbler:
+         SPICLK : 18
+         SPIMISO: 23
+         SPIMOSI: 24
+         SPICS  : 25
 
 
-   # this will print things to the console; fun for watching, useful for
-   # debugging, but not needed for everyday use
+     # Which port on the analog-to-digital converter is the force sensitive
+     # resistor attached to?
 
-   debug: 1
+     adcPortWithFSR: 0
+
+    #+END_SRC
+    This is one of the places where the indentation is important, the
+    ~SPI~ values are a sub-set of the ~ADCtoCobbler~ value.
+
+    If you follow the wiring diagram in the Construction section,
+    these are the correct values.
+
+*** Limits
+    The limits that BeanBot knows about are ~tolerance~, ~maxChange~,
+    ~getMoarBeansNow~, ~debug~, and ~checkTime~.
+
+     - tolerance :: the force-sensitive resistor (FSR) is sensitive
+                    (if not precise), so it will "float" around some
+                    value and cause updates to Plot.ly with
+                    unnecessary frequency.  Setting ~tolerance~ will
+                    keep the BeanBot from being too sensitive to the
+                    FSR.  I've set this around 40, but you'll have to
+                    experiment with your own FSR and particular set-up
+                    to find a value that works.
+     - maxChange :: a bean scale is no good if you can't take the jar
+                    or bag off it to pour into your coffee grinder,
+                    but you don't want BeanBot freaking out and
+                    sending alerts everytime you make coffee; this
+                    value is some big value that, if BeanBot sees,
+                    will just be ignored.  The sign on this matters,
+                    the negative sign means it went down and that's
+                    what BeanBot sees when you lift up your beans.  If
+                    you have a big hopper or make giant pots of
+                    coffee, you might want to change this
+     - getMoarBeansNow :: this is the alert level; depending on what
+          exactly is on your platform, you could set this at 0, but if
+          you have a [[http://www.peets.com/airscape-canister-in-chrome-64-oz.html][container]] for your beans you might set it at 300
+          or whatever your empty container reads.  (This is where
+          running BeanBot's ~scale.py~ program in debug mode can help;
+          you can see what it reports for each setting in your
+          environment.
+     - checkTime :: this determines how often (in seconds) BeanBot
+                    checks the value from the platform/FSR/ADC
+                    combination.  As far as I know, there is no
+                    particular harm is keeping this pretty frequent
+                    (the default in ~scaleConfig.py~ is 2 seconds),
+                    but if you only make coffee once a day and don't
+                    care if your graph is accurate in time, you could
+                    set it to check every hour (3600 seconds)
+     - debug :: if this is turned on, BeanBot's ~scale.py~ will print
+                things to the console of your Raspberry Pi and you can
+                see what BeanBot is seeing, thinking, and doing.  This
+                can also be set with the command line option ~--debug~
+                to ~scale.py~; the command line option overrides the
+                value in the configuration file.
+
+    All of this together in YAML's formatting with comments looks
+    like:
+    #+BEGIN_SRC yaml
+     # this will print things to the console; fun for watching, useful for
+     # debugging, but not needed for everyday use
+
+     debug: 1
 
 
-   # Which port on the analog-to-digital converter is the force sensitive
-   # resistor attached to?
+     # how much jitter should we tolerate?  The FSR is pretty chatty, so
+     # setting something reasonable here will keep too many status updates
+     # from happening; 9 is the about same as a 1% change, which seems
+     # reasonable
 
-   adcPortWithFSR: 0
-
-
-   # how much jitter should we tolerate?  The FSR is pretty chatty, so
-   # setting something reasonable here will keep too many status updates
-   # from happening; 9 is the about same as a 1% change, which seems
-   # reasonable
-
-   tolerance: 16
+     tolerance: 16
 
 
-   # this is about a 40% reduction from the 0--1024 range of the ADC's
-   # interpretation of the FSR; changes outside of this range are weird -
-   # probably someone took all of the coffee beans off the scale and we
-   # don't really want to report that
+     # this is about a 40% reduction from the 0--1024 range of the ADC's
+     # interpretation of the FSR; changes outside of this range are weird -
+     # probably someone took all of the coffee beans off the scale and we
+     # don't really want to report that
 
-   maxChange: -410
+     maxChange: -410
 
-  #+END_SRC
+
+     # What is the minimum FSR reading that will trigger notification?
+
+     getMoarBeansNow: 300
+
+
+     # how many seconds to wait between checking the 'scale'; this can
+     # probably be set at 300 (5 minutes) or 600 (10 minutes) or 1800 (30
+     # minutes), but setting it at a very small number (like 2) is fun and
+     # lets lots of updates happen so there is something to see as it runs
+
+     checkTime: 2
+    #+END_SRC
+
+*** Plot.ly credentials
+    To make plots at [[http://plot.ly][Plot.ly]] you need an [[https://plot.ly/how-to-sign-up-to-plotly/][account]] and then you need to
+    get an "API Key".  I'll write more about this later, but for now
+    you're on your own.
+
+    Once you have those two things, put them into a file that you
+    don't share with people (or push to Github, or whatever).  The
+    format of that file is:
+    #+BEGIN_EXAMPLE
+      username: YourPlotlyUserName
+      apikey: YourPlotlyAPIkey
+    #+END_EXAMPLE
+    you can call the file whatever you want and tell BeanBot where to
+    find it with the configuration option ~plotlyCredsFile~, like:
+    #+BEGIN_SRC yaml
+      # paths to credentials files
+
+      plotlyCredsFile:  ./plotlyCreds.sec
+    #+END_SRC
+    the default file name is ~./plotlyCreds.sec~.
+
+*** Updates and Alerts
+
+    This looks like (more documentation coming soon):
+
+    #+BEGIN_SRC
+     # Low bean alerts should be sent on the following channels; these are
+     # limited to 'plotly', 'twitter', and 'email' in this version
+
+     alertChannels:
+       - twitter
+
+     # Regardless of changes in the weight of the beans, update things (see
+     # the next block) on this frequency (in seconds); note that this is
+     # the number of seconds after scale.py was started; so if you start it
+     # at 9:30am one day, and set this to 86400, an update will take place
+     # every day at 9:30am until scale.py stops
+
+     updateTime: 86400
+
+     # The periodic updates (described above) should be sent on the
+     # following channels; these are limited to 'plotly', 'twitter', and
+     # 'email' in this version
+
+     updateChannels:
+       - plotly
+       - twitter
+    #+END_SRC

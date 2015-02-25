@@ -68,25 +68,25 @@ physical component.
   instructions:
 
   #+BEGIN_SRC ditaa :file assets/mcp3008-cobbler.png
-         	       	 +-----------+
-   unused loc            |     	     |
+                         +-----------+
+   unused loc            |           |
    on breadbd---Ch 0 ----+ 1      16 +----Vdd----3.3V
-                 	 |  	     |
-         	Ch 1 ----+ 2   M  15 +----Vref---3.3V
-	         	 |     C     |
-        	Ch 2 ----+ 3   P  14 +----AGND---ground
-	        	 |     3     |
-         	Ch 3 ----+ 4   0  13 +----CLK----Cobbler #18
-        	    	 |     0     |
-        	Ch 4 ----+ 5   8  12 +----Dout---Cobbler #23
-         	    	 |     	     |
-        	Ch 5 ----+ 6	  11 +----Din----Cobbler #24
-        	    	 |  	     |
-        	Ch 6 ----+ 7	  10 +----CS-----Cobbler #25
-        	    	 |  	     |
-        	Ch 7 ----+ 8   	   9 +----DGND---ground
-        	    	 |           |
-        	       	 +-----------+
+                         |           |
+                Ch 1 ----+ 2   M  15 +----Vref---3.3V
+                         |     C     |
+                Ch 2 ----+ 3   P  14 +----AGND---ground
+                         |     3     |
+                Ch 3 ----+ 4   0  13 +----CLK----Cobbler #18
+                         |     0     |
+                Ch 4 ----+ 5   8  12 +----Dout---Cobbler #23
+                         |           |
+                Ch 5 ----+ 6      11 +----Din----Cobbler #24
+                         |           |
+                Ch 6 ----+ 7      10 +----CS-----Cobbler #25
+                         |           |
+                Ch 7 ----+ 8       9 +----DGND---ground
+                         |           |
+                         +-----------+
   #+END_SRC
 
   #+RESULTS:

@@ -273,6 +273,16 @@ uses these sections, so be alert to the dashes.
    ~smtpServer~ variable and if it is there, it authenticates using
    the information from the file pointed to by the ~gmailCredsFile~.
 
+   The contents of the file that is pointed to by ~gmailCredsFile~
+   are GMail login and password (I suggest an application specific
+   password):
+   #+BEGIN_SRC yaml
+   YourGmailUserName@gmail.com
+   YourApplicationSpecificPasswordOrActualPassword
+   #+END_SRC
+   (those aren't an actual email address (probably) or password (even
+   more probably)
+
    The ~email[Alert|Update]Message~ uses the YAML multi-line variable
    construct; it's weird, but check out the examples.  The double
    blank lines get converted into one blank line on interpretation.

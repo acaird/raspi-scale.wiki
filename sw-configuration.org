@@ -281,7 +281,7 @@ uses these sections, so be alert to the dashes.
    YourApplicationSpecificPasswordOrActualPassword
    #+END_SRC
    (those aren't an actual email address (probably) or password (even
-   more probably)
+   more probably))
 
    The ~email[Alert|Update]Message~ uses the YAML multi-line variable
    construct; it's weird, but check out the examples.  The double
